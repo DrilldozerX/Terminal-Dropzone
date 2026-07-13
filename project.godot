@@ -1,0 +1,127 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Terminal Dropzone"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[autoload]
+
+AudioManager="*uid://dcal7kuxdgid7"
+GameManager="*uid://c7mgywyssuqj"
+NetworkManager="*uid://e4b6qp2yveid"
+RunData="*uid://qhomuho0f1vg"
+SaveManager="*uid://0kx5y30u8f5p"
+
+[display]
+
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[input]
+
+move_up={
+"deadzone": 0.2,
+"events": []
+}
+move_down={
+"deadzone": 0.2,
+"events": []
+}
+move_left={
+"deadzone": 0.2,
+"events": []
+}
+move_right={
+"deadzone": 0.2,
+"events": []
+}
+aim_up={
+"deadzone": 0.2,
+"events": []
+}
+aim_down={
+"deadzone": 0.2,
+"events": []
+}
+aim_left={
+"deadzone": 0.2,
+"events": []
+}
+aim_right={
+"deadzone": 0.2,
+"events": []
+}
+shoot={
+"deadzone": 0.2,
+"events": []
+}
+interact={
+"deadzone": 0.2,
+"events": []
+}
+reload={
+"deadzone": 0.2,
+"events": []
+}
+melee={
+"deadzone": 0.2,
+"events": []
+}
+throw_grenade={
+"deadzone": 0.2,
+"events": []
+}
+dash={
+"deadzone": 0.2,
+"events": []
+}
+weapon_1={
+"deadzone": 0.2,
+"events": []
+}
+weapon_2={
+"deadzone": 0.2,
+"events": []
+}
+weapon_3={
+"deadzone": 0.2,
+"events": []
+}
+weapon_4={
+"deadzone": 0.2,
+"events": []
+}
+weapon_5={
+"deadzone": 0.2,
+"events": []
+}
+
+[layer_names]
+
+2d_physics/layer_1="Игроки"
+2d_physics/layer_2="Враги"
+2d_physics/layer_3="Пули игроков"
+2d_physics/layer_4="Пули врагов"
+2d_physics/layer_5="Стены/укрытия"
+2d_physics/layer_6="Интерактивные объекты"
+2d_physics/layer_7="Хитбокс ближней атаки"
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+rendering_device/driver.windows="d3d12"
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
