@@ -13,3 +13,9 @@ texture = ExtResource("1_8afob")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1145886176]
 shape = SubResource("RectangleShape2D_8g75r")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=994457781]
+position_smoothing_enabled = true
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=2114524439]
+position = Vector2(63, 0)

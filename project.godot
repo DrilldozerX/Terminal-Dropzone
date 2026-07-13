@@ -28,6 +28,16 @@ SaveManager="*uid://0kx5y30u8f5p"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[file_customization]
+
+folder_colors={
+"res://assets/": "red",
+"res://autoload/": "orange",
+"res://resources/": "yellow",
+"res://scenes/": "green",
+"res://scripts/": "teal"
+}
+
 [input]
 
 move_up={
