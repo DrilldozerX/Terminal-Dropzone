@@ -25,6 +25,7 @@ SaveManager="*uid://0kx5y30u8f5p"
 
 [display]
 
+window/size/mode=3
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
