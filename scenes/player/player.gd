@@ -1,10 +1,22 @@
 extends CharacterBody2D
 
 const SPEED = 300.0
-# Загружаем сцену пули
-const BULLET_SCENE = preload("res://scenes/weapons/Bullet.tscn")
+
+func _enter_tree() -> void:
+	# Устанавливаем авторитет для самого персонажа
+	set_multiplayer_authority(name.to_int())
+	
+	# ЖЕЛЕЗОБЕТОННО устанавливаем авторитет для Синхронизатора.
+	# Это уберет эффект "перетягивания" и подергивания вращения!
+	$MultiplayerSynchronizer.set_multiplayer_authority(name.to_int())
+
+func _ready() -> void:
+	$Camera2D.enabled = is_multiplayer_authority()
 
 func _physics_process(delta: float) -> void:
+	if not is_multiplayer_authority():
+		return
+
 	var direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	
 	if direction:
@@ -15,18 +27,14 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	look_at(get_global_mouse_position())
 	
-	# Проверка нажатия кнопки стрельбы
 	if Input.is_action_just_pressed("shoot"):
-		shoot()
+		rpc_id(1, "spawn_bullet", $Muzzle.global_position, global_rotation)
 
-func shoot():
-	var bullet = BULLET_SCENE.instantiate()
-	
-	# Добавляем пулю не в игрока, а в родительскую сцену (TestLevel), 
-	# иначе пуля будет летать вслед за вращением игрока
-	get_parent().add_child(bullet)
-	
-	# Устанавливаем позицию пули в точку Muzzle
-	bullet.global_position = $Muzzle.global_position
-	# Устанавливаем поворот пули такой же, как у игрока
-	bullet.global_rotation = global_rotation
+@rpc("any_peer", "call_local", "reliable")
+func spawn_bullet(spawn_pos: Vector2, spawn_rot: float) -> void:
+	if not multiplayer.is_server():
+		return
+		
+	# Передаём позицию и поворот через BulletSpawner.spawn(),
+	# чтобы spawn_function создала пулю с правильными данными на всех пирах
+	get_tree().current_scene.get_node("BulletSpawner").spawn({"pos": spawn_pos, "rot": spawn_rot})
