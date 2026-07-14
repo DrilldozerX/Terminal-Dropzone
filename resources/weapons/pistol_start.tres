@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3 uid="uid://pistol_start"]
+
+[ext_resource type="Script" uid="uid://c5hcp60ippgac" path="res://resources/WeaponData.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+weapon_name = "M1911"
+caliber = "9mm"
+type = "Pistol"
+damage = 15.0
+fire_rate = 0.2
+magazine_size = 12
+reload_time = 1.5
+pellets_per_shot = 1
+spread_angle = 0.0
+infinite_ammo = true
+is_grenade = false

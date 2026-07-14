@@ -41,9 +41,10 @@ func _custom_spawn(data) -> Node:
 	# её в папку Entities и синхронизирует по сети!
 	return player
 
-# Функция спавна пули — передаёт позицию и поворот на все пиры
+# Функция спавна пули — передаёт позицию, поворот и данные оружия на все пиры
 func _bullet_spawn_func(data: Dictionary) -> Node:
 	var bullet = BULLET_SCENE.instantiate()
 	bullet.global_position = data["pos"]
 	bullet.global_rotation = data["rot"]
+	bullet.setup(data)
 	return bullet

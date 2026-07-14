@@ -8,8 +8,8 @@ load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.cte
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b0q25"]
 
 [node name="Bullet" type="Area2D" unique_id=2074422916]
-collision_layer = 5
-collision_mask = 18
+collision_layer = 4
+collision_mask = 26
 script = ExtResource("1_mx1hr")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=550718762]

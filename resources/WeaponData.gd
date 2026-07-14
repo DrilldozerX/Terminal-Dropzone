@@ -37,6 +37,8 @@ const CALIBERS := {
 @export var pellets_per_shot: int = 1
 @export var spread_angle: float = 0.0
 @export var infinite_ammo: bool = false
+@export var is_grenade: bool = false
+@export var has_fire_modes: bool = false
 @export var icon: Texture2D
 @export var sound_fire: AudioStream
 
