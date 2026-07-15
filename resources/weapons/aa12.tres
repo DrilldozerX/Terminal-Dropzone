@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3 uid="uid://wpn_aa12"]
+
+[ext_resource type="Script" uid="uid://c5hcp60ippgac" path="res://resources/WeaponData.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+weapon_name = "AA-12"
+caliber = "12 gauge"
+type = "Shotgun"
+damage = 7.0
+fire_rate = 0.15
+magazine_size = 20
+reload_time = 3.5
+pellets_per_shot = 6
+spread_angle = 14.0
+infinite_ammo = false
+is_grenade = false
+has_fire_modes = true

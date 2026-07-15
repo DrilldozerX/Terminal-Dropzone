@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3 uid="uid://wpn_izh27"]
+
+[ext_resource type="Script" uid="uid://c5hcp60ippgac" path="res://resources/WeaponData.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+weapon_name = "ИЖ-27"
+caliber = "12 gauge"
+type = "Shotgun"
+damage = 8.0
+fire_rate = 0.8
+magazine_size = 2
+reload_time = 2.5
+pellets_per_shot = 8
+spread_angle = 15.0
+infinite_ammo = false
+is_grenade = false
+has_fire_modes = false

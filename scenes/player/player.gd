@@ -53,6 +53,9 @@ var burst_shots_left := 0
 var burst_timer := 0.0
 const BURST_DELAY := 0.08  # Задержка между выстрелами в очереди
 
+# Кулдаун скорострельности
+var fire_cooldown := 0.0
+
 # Граната
 var grenade_cooldown := 0.0
 
@@ -67,7 +70,7 @@ func _ready() -> void:
 		_init_debug_weapon()
 
 func _init_starter_pistol() -> void:
-	var pistol = load("res://resources/weapons/pistol_start.tres") as WeaponData
+	var pistol = load("res://resources/weapons/fn_fiveseven.tres") as WeaponData
 	if pistol:
 		inventory.set_weapon(InventoryData.SLOT_STARTER, pistol)
 		inventory.switch_to(InventoryData.SLOT_STARTER)
@@ -103,6 +106,10 @@ func _physics_process(delta: float) -> void:
 	if not is_multiplayer_authority():
 		return
 
+	# Обновление кулдауна скорострельности
+	if fire_cooldown > 0.0:
+		fire_cooldown = maxf(0.0, fire_cooldown - delta)
+
 	# Обновление кулдауна гранаты
 	if grenade_cooldown > 0.0:
 		grenade_cooldown = maxf(0.0, grenade_cooldown - delta)
@@ -131,7 +138,7 @@ func _physics_process(delta: float) -> void:
 
 	# Автоматический огонь — стреляем пока зажата кнопка
 	if fire_mode == 2 and Input.is_action_pressed("shoot"):
-		if not is_reloading and not is_dashing:
+		if not is_reloading and not is_dashing and fire_cooldown <= 0.0:
 			var weapon := inventory.get_active_weapon()
 			if weapon != null and not weapon.is_grenade:
 				_fire_single_shot()
@@ -198,6 +205,10 @@ func _unhandled_input(event: InputEvent) -> void:
 # ==================== СТРЕЛЬБА ====================
 
 func _try_shoot() -> void:
+	# Проверка кулдауна скорострельности
+	if fire_cooldown > 0.0:
+		return
+
 	var weapon := inventory.get_active_weapon()
 
 	if weapon == null:
@@ -227,12 +238,6 @@ func _fire_single_shot() -> void:
 	if weapon == null:
 		return
 
-	# Пистолет с infinite_ammo — стреляет без проверки патронов
-	if weapon.infinite_ammo:
-		print("[Инвентарь] Стреляем из: ", weapon.weapon_name, " (слот ", inventory.active_slot, ")")
-		rpc_id(1, "spawn_bullet", $Muzzle.global_position, global_rotation, weapon.weapon_name)
-		return
-
 	# Проверка магазина
 	var current_ammo: int = weapons_current_ammo.get(inventory.active_slot, 0)
 	if current_ammo <= 0:
@@ -245,6 +250,7 @@ func _fire_single_shot() -> void:
 	print("[Инвентарь] Стреляем из: ", weapon.weapon_name, " | Магазин: ", weapons_current_ammo[inventory.active_slot], "/", weapon.magazine_size)
 
 	rpc_id(1, "spawn_bullet", $Muzzle.global_position, global_rotation, weapon.weapon_name)
+	fire_cooldown = weapon.fire_rate
 
 func _fire_burst_shot() -> void:
 	if burst_shots_left <= 0:
@@ -256,19 +262,19 @@ func _fire_burst_shot() -> void:
 		return
 
 	# Проверка магазина
-	if not weapon.infinite_ammo:
-		var current_ammo: int = weapons_current_ammo.get(inventory.active_slot, 0)
-		if current_ammo <= 0:
-			print("[Очередь] Магазин пуст, прерываем очередь")
-			burst_shots_left = 0
-			_try_reload()
-			return
-		weapons_current_ammo[inventory.active_slot] = current_ammo - 1
+	var current_ammo: int = weapons_current_ammo.get(inventory.active_slot, 0)
+	if current_ammo <= 0:
+		print("[Очередь] Магазин пуст, прерываем очередь")
+		burst_shots_left = 0
+		_try_reload()
+		return
+	weapons_current_ammo[inventory.active_slot] = current_ammo - 1
 
 	burst_shots_left -= 1
 	print("[Очередь] Выстрел! Осталось в очереди: ", burst_shots_left)
 
 	rpc_id(1, "spawn_bullet", $Muzzle.global_position, global_rotation, weapon.weapon_name)
+	fire_cooldown = BURST_DELAY
 
 	# Запускаем таймер для следующего выстрела в очереди
 	if burst_shots_left > 0:
@@ -292,8 +298,6 @@ func _try_reload() -> void:
 	var weapon := inventory.get_active_weapon()
 	if weapon == null:
 		return
-	if weapon.infinite_ammo:
-		return
 
 	# Магазин уже полон?
 	var current_ammo: int = weapons_current_ammo.get(inventory.active_slot, 0)
@@ -301,8 +305,8 @@ func _try_reload() -> void:
 		print("[Перезарядка] Магазин уже полон")
 		return
 
-	# Есть ли патроны в запасе?
-	if ammo_reserves[weapon.caliber] <= 0:
+	# Есть ли патроны в запасе? (infinite_ammo — запас бесконечный)
+	if not weapon.infinite_ammo and ammo_reserves[weapon.caliber] <= 0:
 		print("[Перезарядка] Нет патронов калибра ", weapon.caliber, " в запасе")
 		return
 
@@ -322,17 +326,20 @@ func _finish_reload() -> void:
 		return
 
 	var weapon := inventory.get_weapon(reload_slot)
-	if weapon == null or weapon.infinite_ammo:
+	if weapon == null:
 		reload_slot = -1
 		return
 
 	# Сколько нужно патронов для полного магазина
 	var current_ammo: int = weapons_current_ammo.get(reload_slot, 0)
 	var needed: int = weapon.magazine_size - current_ammo
-	var available: int = ammo_reserves[weapon.caliber]
-	var to_load: int = mini(needed, available)
-
-	ammo_reserves[weapon.caliber] -= to_load
+	var to_load: int
+	if weapon.infinite_ammo:
+		to_load = needed  # Бесконечный запас — загружаем сколько нужно
+	else:
+		var available: int = ammo_reserves[weapon.caliber]
+		to_load = mini(needed, available)
+		ammo_reserves[weapon.caliber] -= to_load
 	weapons_current_ammo[reload_slot] = current_ammo + to_load
 	print("[Перезарядка] Готово! Загружено ", to_load, " патронов | Магазин: ", weapons_current_ammo[reload_slot], "/", weapon.magazine_size)
 
@@ -466,13 +473,29 @@ func spawn_bullet(spawn_pos: Vector2, spawn_rot: float, weapon_name: String) -> 
 	if weapon_data == null:
 		return
 
-	get_tree().current_scene.get_node("BulletSpawner").spawn({
-		"pos": spawn_pos,
-		"rot": spawn_rot,
-		"damage": weapon_data.damage,
-		"max_range": weapon_data.max_range,
-		"speed": 1000.0,
-	})
+	var pellet_count: int = weapon_data.pellets_per_shot
+	var spread: float = deg_to_rad(weapon_data.spread_angle)
+
+	if pellet_count <= 1:
+		# Одиночная пуля — без спреда
+		get_tree().current_scene.get_node("BulletSpawner").spawn({
+			"pos": spawn_pos,
+			"rot": spawn_rot,
+			"damage": weapon_data.damage,
+			"max_range": weapon_data.max_range,
+			"speed": 1000.0,
+		})
+	else:
+		# Дробовик — спавним N пеллетов со спредом
+		for i in range(pellet_count):
+			var offset_angle: float = randf_range(-spread / 2.0, spread / 2.0)
+			get_tree().current_scene.get_node("BulletSpawner").spawn({
+				"pos": spawn_pos,
+				"rot": spawn_rot + offset_angle,
+				"damage": weapon_data.damage,
+				"max_range": weapon_data.max_range,
+				"speed": 1000.0,
+			})
 
 func _find_weapon_by_name(weapon_name: String) -> WeaponData:
 	for i in range(InventoryData.SLOT_COUNT):

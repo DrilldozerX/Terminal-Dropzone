@@ -114,7 +114,6 @@
 * M110 SASS
 * Savage 110 Elite Precision (в полуавтоматическом кастоме)
 * SR-25
-* Mk 12 SPR
 * M/28-30 «Pystykorva»
 * Browning BLR Lightweight '81 Stainless Single Action
 

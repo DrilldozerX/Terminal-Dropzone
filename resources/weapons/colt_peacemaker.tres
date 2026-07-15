@@ -1,17 +1,18 @@
-[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3 uid="uid://pistol_start"]
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3 uid="uid://wpn_peacemaker"]
 
 [ext_resource type="Script" uid="uid://c5hcp60ippgac" path="res://resources/WeaponData.gd" id="1_script"]
 
 [resource]
 script = ExtResource("1_script")
-weapon_name = "M1911"
-caliber = "9mm"
+weapon_name = "Colt Peacemaker"
+caliber = ".45 ACP"
 type = "Pistol"
-damage = 15.0
-fire_rate = 0.2
-magazine_size = 12
-reload_time = 1.5
+damage = 35.0
+fire_rate = 0.5
+magazine_size = 6
+reload_time = 2.0
 pellets_per_shot = 1
 spread_angle = 0.0
 infinite_ammo = true
 is_grenade = false
+has_fire_modes = false

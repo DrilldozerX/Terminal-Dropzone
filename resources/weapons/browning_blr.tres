@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3 uid="uid://wpn_blr"]
+
+[ext_resource type="Script" uid="uid://c5hcp60ippgac" path="res://resources/WeaponData.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+weapon_name = "Browning BLR"
+caliber = "7.62"
+type = "SR"
+damage = 50.0
+fire_rate = 0.6
+magazine_size = 5
+reload_time = 2.0
+pellets_per_shot = 1
+spread_angle = 0.0
+infinite_ammo = false
+is_grenade = false
+has_fire_modes = false

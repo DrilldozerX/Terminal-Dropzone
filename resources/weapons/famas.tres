@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3 uid="uid://wpn_famas"]
+
+[ext_resource type="Script" uid="uid://c5hcp60ippgac" path="res://resources/WeaponData.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+weapon_name = "FAMAS F1"
+caliber = "5.45"
+type = "AR"
+damage = 20.0
+fire_rate = 0.07
+magazine_size = 25
+reload_time = 2.0
+pellets_per_shot = 1
+spread_angle = 2.0
+infinite_ammo = false
+is_grenade = false
+has_fire_modes = true

@@ -206,9 +206,13 @@ class_name WeaponData extends Resource
 | Калибр | Лимит патронов | Оружие |
 |---|---|---|
 | 12 калибр (дробовики) | 200 | ИЖ-27, Mossberg 590A1, AA-12 |
-| 9мм / .45 ACP (пистолеты) | 700 | FN Five-seveN, Colt «Peacemaker», HK USP Tactical |
-| 5.45 (штурмовые/марксманские винтовки) | 500 | АК-12, HK416, АС «Вал», FAMAS F1, Mk 12 SPR |
-| 7.62 (штурмовые/марксманские/снайперские винтовки) | 400 | СВД, M110 SASS, SR-25, M/28-30 «Pystykorva», Savage 110 Elite Precision, Browning BLR Lightweight '81 |
+| 9мм (пистолеты/пистолеты пулеметы) | 700 | FN Five-seveN, Colt «Peacemaker», HK USP Tactical, IMI Micro Uzi, FN P90|
+| .45 ACP (пистолеты пулеметы) | 700 | SIG Sauer MPX, QSW-05 |
+| 5.45 (штурмовые) | 500 | HK416, FAMAS F1 |
+| 5.45 (марксманские винтовки) | 500 | Savage 110 Elite Precision |
+| 7.62 (штурмовые/марксманские/снайперские винтовки) | 400 | АК-12, АС «Вал» |
+| 7.62 (марксманские) | 400 | СВД, M110 SASS |
+| 7.62 (снайперские винтовки) | 400 | M/28-30 «Pystykorva», Browning BLR Lightweight '81 |
 
 ---
 

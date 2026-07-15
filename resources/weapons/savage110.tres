@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3 uid="uid://wpn_savage"]
+
+[ext_resource type="Script" uid="uid://c5hcp60ippgac" path="res://resources/WeaponData.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+weapon_name = "Savage 110 Elite Precision"
+caliber = "5.45"
+type = "MR"
+damage = 55.0
+fire_rate = 0.3
+magazine_size = 10
+reload_time = 2.2
+pellets_per_shot = 1
+spread_angle = 0.5
+infinite_ammo = false
+is_grenade = false
+has_fire_modes = false

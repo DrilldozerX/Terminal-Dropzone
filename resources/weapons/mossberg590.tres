@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3 uid="uid://wpn_mossberg"]
+
+[ext_resource type="Script" uid="uid://c5hcp60ippgac" path="res://resources/WeaponData.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+weapon_name = "Mossberg 590A1"
+caliber = "12 gauge"
+type = "Shotgun"
+damage = 8.0
+fire_rate = 0.6
+magazine_size = 8
+reload_time = 3.0
+pellets_per_shot = 6
+spread_angle = 12.0
+infinite_ammo = false
+is_grenade = false
+has_fire_modes = false

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3 uid="uid://wpn_ak12"]
+
+[ext_resource type="Script" uid="uid://c5hcp60ippgac" path="res://resources/WeaponData.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+weapon_name = "АК-12"
+caliber = "7.62"
+type = "AR"
+damage = 28.0
+fire_rate = 0.1
+magazine_size = 30
+reload_time = 2.2
+pellets_per_shot = 1
+spread_angle = 2.0
+infinite_ammo = false
+is_grenade = false
+has_fire_modes = true

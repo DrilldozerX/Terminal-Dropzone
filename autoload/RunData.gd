@@ -24,7 +24,7 @@ func get_or_create_inventory(peer_id: int) -> InventoryData:
 	if not player_inventories.has(peer_id):
 		var inv := InventoryData.new()
 		# Автоматически загружаем стартовый пистолет в Слот 3
-		var pistol = load("res://resources/weapons/pistol_start.tres") as WeaponData
+		var pistol = load("res://resources/weapons/fn_fiveseven.tres") as WeaponData
 		if pistol:
 			inv.set_weapon(InventoryData.SLOT_STARTER, pistol)
 			inv.switch_to(InventoryData.SLOT_STARTER)
